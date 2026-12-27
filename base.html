@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style type="text/tailwindcss">
+        @layer base {
+            nav li:not(:last-child) a {
+                @apply flex gap-2 hover:text-orange-500;
+            }
+        }
+    </style>
+    {% block style_code %}{% endblock %}
+    <title>User Dashboard</title>
+</head>
+<body class="overflow-x-hidden">
+
+    <header class="sticky top-0 py-5 px-8 bg-white dark:bg-neutral-800 text-gray-800 dark:text-white shadow-lg">
+        <div class="container mx-auto flex items-center">
+            <h1 class="font-bold text-2xl">Dashboard</h1>
+
+            <nav class="max-md:flex max-md:flex-col ml-auto max-md:absolute max-md:h-screen max-md:-right-full max-md:top-0 max-md:p-7 max-md:bg-white max-md:dark:bg-neutral-800 max-md:shadow-2xl transition-all duration-500">
+                <button id="close_nav" class="block md:hidden mb-7 self-start hover:text-orange-500"><i data-lucide="panel-right-close"></i></button>
+                <ul class="flex items-center max-md:flex-1 max-md:items-start max-md:flex-col gap-7">
+                    <li><a href="#"><i data-lucide="house"></i><span>Home</span></a></li>
+                    <li><a href="#"><i data-lucide="inbox"></i><span>Inbox</span></a></li>
+                    <li><a href="#"><i data-lucide="cog"></i><span>Settings</span></a></li>
+                    <li class="max-md:mt-auto"><a href="{{ url_for("login") }}" class="bg-blue-500 px-4 py-2 rounded-sm text-white hover:bg-blue-700">Logout</a></li>
+                </ul>
+            </nav>
+
+            <button id="open_nav" class="ml-auto md:hidden hover:text-orange-500"><i data-lucide="menu"></i></button>
+        </div>
+    </header>
+
+    {% block content %}{% endblock %}
+    
+
+    <!-- lucide icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        lucide.createIcons();
+
+        const nav = document.querySelector("nav")
+        const open_nav = document.getElementById("open_nav")
+        const close_nav = document.getElementById("close_nav")
+        
+        open_nav.addEventListener("click", () => {
+            nav.classList.remove("max-md:-right-full");
+            nav.classList.add("max-md:right-0");
+        });
+        
+        close_nav.addEventListener("click", () => {
+            nav.classList.remove("max-md:right-0");
+            nav.classList.add("max-md:-right-full");
+        });
+    </script>
+</body>
+</html>
